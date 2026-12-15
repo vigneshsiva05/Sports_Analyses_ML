@@ -173,6 +173,39 @@
       color: var(--muted);
       margin-top: 0.2rem;
     }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+    .score-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    .score-card.overall {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.1);
+    }
+    .score-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 0.25rem;
+    }
+    .score-bar {
+      height: 6px;
+      background: #1f2937;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .score-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
@@ -230,6 +263,30 @@
         <div class="count-box">
           <div class="count-num" id="rpmCount">0</div>
           <div class="metric-label">Reps / Minute</div>
+        </div>
+      </div>
+
+      <h3 style="margin:0.25rem 0 0.25rem; font-size:1rem;">Individual Assessment Scores</h3>
+      <div class="score-grid">
+        <div class="score-card">
+          <div class="metric-label">Correctness</div>
+          <div class="score-val" id="scoreCorrectness">0/100</div>
+          <div class="score-bar"><div class="score-bar-fill" id="barCorrectness" style="width:0%;background:var(--good);"></div></div>
+        </div>
+        <div class="score-card">
+          <div class="metric-label">Speed</div>
+          <div class="score-val" id="scoreSpeed">0/100</div>
+          <div class="score-bar"><div class="score-bar-fill" id="barSpeed" style="width:0%;"></div></div>
+        </div>
+        <div class="score-card">
+          <div class="metric-label">Stamina</div>
+          <div class="score-val" id="scoreStamina">0/100</div>
+          <div class="score-bar"><div class="score-bar-fill" id="barStamina" style="width:0%;background:#f59e0b;"></div></div>
+        </div>
+        <div class="score-card overall">
+          <div class="metric-label">Overall Performance</div>
+          <div class="score-val" id="scoreOverall">0/100</div>
+          <div class="score-bar"><div class="score-bar-fill" id="barOverall" style="width:0%;"></div></div>
         </div>
       </div>
 
@@ -346,6 +403,16 @@
         document.getElementById("invalidCount").textContent = c.invalid_reps;
         document.getElementById("totalCount").textContent = c.total_reps;
         document.getElementById("rpmCount").textContent = c.reps_per_minute;
+
+        const s = data.scores || { correctness: 0, speed: 0, stamina: 0, overall: 0 };
+        document.getElementById("scoreCorrectness").textContent = `${s.correctness}/100`;
+        document.getElementById("barCorrectness").style.width = `${s.correctness}%`;
+        document.getElementById("scoreSpeed").textContent = `${s.speed}/100`;
+        document.getElementById("barSpeed").style.width = `${s.speed}%`;
+        document.getElementById("scoreStamina").textContent = `${s.stamina}/100`;
+        document.getElementById("barStamina").style.width = `${s.stamina}%`;
+        document.getElementById("scoreOverall").textContent = `${s.overall}/100`;
+        document.getElementById("barOverall").style.width = `${s.overall}%`;
 
         const metricItems = data.display_metrics || [];
         document.getElementById("metricsGrid").innerHTML = metricItems

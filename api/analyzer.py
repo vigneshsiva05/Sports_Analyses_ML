@@ -13,6 +13,7 @@ import pandas as pd
 
 from preprocessing.biomechanical_features import aggregate_video_features, compute_frame_features
 from preprocessing.rep_counter import evaluate_reps, evaluate_squat_reps
+from preprocessing.scoring import compute_performance_scores
 from preprocessing.squat_features import aggregate_squat_features, compute_squat_frame_features
 
 POSE_MODEL_PATH = ROOT_DIR / "models" / "pose_landmarker_full.task"
@@ -130,6 +131,7 @@ class ExerciseAnalyzer:
         confidence = max(good_prob, bad_prob) * 100.0
 
         counts, reps = evaluate_reps(framed, self.model, self.feature_columns, video_info["duration_s"])
+        scores = compute_performance_scores(good_prob * 100.0, counts, reps)
 
         metrics = {
             "elbow_bottom_deg": round(float(feats["bot_w_elbow"]), 1),
@@ -168,6 +170,7 @@ class ExerciseAnalyzer:
             "confidence_pct": round(confidence, 1),
             "probabilities": {"good": round(good_prob * 100.0, 1), "bad": round(bad_prob * 100.0, 1)},
             "counts": counts,
+            "scores": scores,
             "reps": reps,
             "video_info": video_info,
             "metrics": metrics,
@@ -186,6 +189,7 @@ class ExerciseAnalyzer:
         confidence = max(good_prob, bad_prob) * 100.0
 
         counts, reps = evaluate_squat_reps(framed, self.model, self.feature_columns, video_info["duration_s"])
+        scores = compute_performance_scores(good_prob * 100.0, counts, reps)
 
         metrics = {
             "knee_bottom_deg": round(float(feats["bot_w_knee"]), 1),
@@ -224,6 +228,7 @@ class ExerciseAnalyzer:
             "confidence_pct": round(confidence, 1),
             "probabilities": {"good": round(good_prob * 100.0, 1), "bad": round(bad_prob * 100.0, 1)},
             "counts": counts,
+            "scores": scores,
             "reps": reps,
             "video_info": video_info,
             "metrics": metrics,
