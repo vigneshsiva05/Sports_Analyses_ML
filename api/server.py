@@ -2,6 +2,7 @@ from email.parser import BytesParser
 from email.policy import default as email_default_policy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import tempfile
 from urllib.parse import unquote
@@ -118,8 +119,8 @@ class PushupHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    host = "127.0.0.1"
-    port = 8000
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", "8000"))
     server = ThreadingHTTPServer((host, port), PushupHandler)
     print(f"SportsTalent AI server listening at http://{host}:{port}", flush=True)
     server.serve_forever()

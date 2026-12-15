@@ -1,9 +1,9 @@
 import { useState } from "react";
 import "./SportsTalentAnalyzer.css";
 
-const API_URL = "http://127.0.0.1:8000/api/analyze";
+const DEFAULT_API_BASE = "http://127.0.0.1:8000";
 
-export default function SportsTalentAnalyzer() {
+export default function SportsTalentAnalyzer({ apiBaseUrl = DEFAULT_API_BASE }) {
   const [exercise, setExercise] = useState("pushup");
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
@@ -35,7 +35,7 @@ export default function SportsTalentAnalyzer() {
     setResult(null);
 
     try {
-      const res = await fetch(API_URL, {
+      const res = await fetch(`${apiBaseUrl.replace(/\/$/, "")}/api/analyze`, {
         method: "POST",
         headers: {
           "X-Filename": encodeURIComponent(file.name),
