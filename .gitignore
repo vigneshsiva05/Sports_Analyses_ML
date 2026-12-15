@@ -1,0 +1,15 @@
+# Python & virtual environment
+venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# Raw video datasets and large generated CSVs
+dataset/pushups/
+dataset/squats/
+dataset/processed/
+dataset/*.csv
+
+# Legacy root model binaries (keep models/pushup_model/, models/squat_model/, pose_landmarker_full.task)
+models/*.pkl
+models/*.joblib
